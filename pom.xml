@@ -1023,6 +1023,13 @@
         </repository>
     </repositories>
 
+    <distributionManagement>
+        <repository>
+            <id>arbor</id>
+            <url>https://arbor.caltha.pl/nexus/repository/thirdparty/</url>
+        </repository>
+    </distributionManagement>
+
     <pluginRepositories>
         <pluginRepository>
             <releases>
