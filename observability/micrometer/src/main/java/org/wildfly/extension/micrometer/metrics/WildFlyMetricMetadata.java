@@ -53,14 +53,34 @@ public class WildFlyMetricMetadata implements MetricMetadata {
         StringBuilder metricPrefix = new StringBuilder();
         List<String> labelNames = new ArrayList<>();
         List<String> labelValues = new ArrayList<>();
+        String subsystem = null;
         for (PathElement element : address) {
             String key = element.getKey();
             String value = element.getValue();
+            if (key.equals(SUBSYSTEM)) {
+                subsystem = value;
+            }
             // prepend the subsystem or statistics name to the attribute
             if (key.equals(SUBSYSTEM) || key.equals(STATISTICS)) {
                 metricPrefix.append(value)
                         .append("-");
                 continue;
+            }
+            // various jgroups protocols publish statistics with overlapping names
+            if ("jgroups".equals(subsystem) && key.equals("protocol")) {
+                metricPrefix.append(value.replaceAll("_", ""))
+                    .append("-");
+                continue;
+            }
+            // undertow servers and servlets publish statistics with overlapping names
+            if ("undertow".equals(subsystem) && key.equals("server")) {
+                metricPrefix.append("server-");
+                labelNames.add("undertow_server");
+                labelValues.add(value);
+                continue;
+            }
+            if ("undertow".equals(subsystem) && key.equals("servlet")) {
+                metricPrefix.append("servlet-");
             }
             if (!key.equals(DEPLOYMENT) && !key.equals(SUBDEPLOYMENT)) {
                 labelNames.add("type");
