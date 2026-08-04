@@ -18,6 +18,7 @@
 
     <artifactId>wildfly-micrometer</artifactId>
     <name>WildFly: Base Micrometer Extension</name>
+    <version>40.0.1.Caltha1</version>
 
     <dependencyManagement>
         <dependencies>
